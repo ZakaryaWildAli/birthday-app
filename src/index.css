@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==============================
+   RTL & Base
+============================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: #FDF8F0;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ==============================
+   Glassmorphism Utility
+============================== */
+.glass {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 32px rgba(183, 110, 121, 0.1);
+}
+
+.glass-dark {
+  background: rgba(255, 245, 248, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(183, 110, 121, 0.2);
+}
+
+/* ==============================
+   Rose Gold Gradient Text
+============================== */
+.gradient-text {
+  background: linear-gradient(135deg, #B76E79 0%, #D4A843 50%, #B76E79 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #D4A843 0%, #F0C060 50%, #D4A843 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ==============================
+   Glow Effects
+============================== */
+.glow-rose {
+  box-shadow: 0 0 30px rgba(183, 110, 121, 0.4), 0 0 60px rgba(183, 110, 121, 0.2);
+}
+
+.glow-gold {
+  box-shadow: 0 0 30px rgba(212, 168, 67, 0.4), 0 0 60px rgba(212, 168, 67, 0.2);
+}
+
+.text-glow {
+  text-shadow: 0 0 20px rgba(183, 110, 121, 0.5), 0 0 40px rgba(212, 168, 67, 0.3);
+}
+
+/* ==============================
+   Button Premium
+============================== */
+.btn-celebrate {
+  background: linear-gradient(135deg, #B76E79, #D4A843, #C2185B);
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-celebrate::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: 0.5s;
+}
+
+.btn-celebrate:hover::before {
+  left: 100%;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ==============================
+   Swiper Custom Styles
+============================== */
+.swiper-pagination-bullet {
+  background: #B76E79 !important;
+  opacity: 0.5;
+}
+
+.swiper-pagination-bullet-active {
+  background: #D4A843 !important;
+  opacity: 1;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: #B76E79 !important;
+}
+
+/* ==============================
+   Candle Flicker Animation
+============================== */
+@keyframes flicker {
+  0%, 100% { opacity: 1; transform: scaleY(1) translateX(0); }
+  25% { opacity: 0.8; transform: scaleY(0.95) translateX(-1px); }
+  50% { opacity: 0.9; transform: scaleY(1.05) translateX(1px); }
+  75% { opacity: 0.85; transform: scaleY(0.98) translateX(-0.5px); }
+}
+
+.candle-flame {
+  animation: flicker 0.8s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* ==============================
+   Floating Animation
+============================== */
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-20px) rotate(2deg); }
+}
+
+.float-gentle {
+  animation: gentleFloat 4s ease-in-out infinite;
+}
+
+/* ==============================
+   Sparkle Animation
+============================== */
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+/* ==============================
+   Firework Animation
+============================== */
+@keyframes fireworkBurst {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+/* ==============================
+   Loading Screen
+============================== */
+.loading-screen {
+  background: linear-gradient(135deg, #FDF8F0 0%, #FFE4EC 50%, #FDF8F0 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 3s ease infinite;
+}
+
+/* ==============================
+   Photo View Lightbox Override
+============================== */
+.PhotoView-Portal {
+  z-index: 9999 !important;
+}
+
+/* ==============================
+   Scrollbar
+============================== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FDF8F0;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#B76E79, #D4A843);
+  border-radius: 3px;
+}
+
+/* ==============================
+   Responsive
+============================== */
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+}
